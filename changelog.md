@@ -1,4 +1,8 @@
 HEAD
+- Bug: WebSocket++ now builds with Boost 1.91 when it uses the Boost type
+  traits. `websocketpp/common/type_traits.hpp` uses `boost::is_same`, and now
+  includes its header. Earlier Boost releases declared `boost::is_same` through
+  `boost/aligned_storage.hpp`. #23
 
 0.8.4 - 2026-11-05
 - MINOR BREAKING BUNDLED LIBRARY CHANGE: The bundled mini-HTTP library has
