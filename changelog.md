@@ -3,6 +3,11 @@ HEAD
   traits. `websocketpp/common/type_traits.hpp` uses `boost::is_same`, and now
   includes its header. Earlier Boost releases declared `boost::is_same` through
   `boost/aligned_storage.hpp`. cpprest-lts/websocketpp#23
+- Improvement: `websocketpp/config/boost_config.hpp` now selects the standard
+  type traits when Boost.Config reports that they are available, as it does
+  for the other C++11 headers. Previously, MSVC builds that included it used
+  the Boost type traits, because MSVC reports `__cplusplus` as `199711L` unless
+  `/Zc:__cplusplus` is used. cpprest-lts/websocketpp#23
 
 0.8.4 - 2026-11-05
 - MINOR BREAKING BUNDLED LIBRARY CHANGE: The bundled mini-HTTP library has
